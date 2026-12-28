@@ -348,6 +348,7 @@ jobs:
               }
           }
           EOF      - name: Create gradle.properties
+              - name: Create gradle.properties
         run: |
           cat <<'EOF' > gradle.properties
           org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
@@ -356,11 +357,6 @@ jobs:
           EOF
       - name: Build Debug APK
         run: gradle assembleDebug --no-daemon
-
-
-      - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon
-
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
